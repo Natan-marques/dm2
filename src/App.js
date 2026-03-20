@@ -623,13 +623,15 @@ function WelcomeScreen({ onStart }) {
       }} />
 
       <div style={{
-        width: "80px", height: "80px", borderRadius: "20px",
-        background: `linear-gradient(135deg, ${THEME.primary}, ${THEME.secondary})`,
+        width: "120px", height: "120px", borderRadius: "24px",
+        background: `rgba(255, 255, 255, 0.05)`,
         display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: "36px", marginBottom: "32px",
-        boxShadow: `0 0 40px ${THEME.primary}60`,
+        marginBottom: "32px",
+        boxShadow: `0 0 40px ${THEME.primary}30`,
+        border: `1px solid rgba(255, 255, 255, 0.1)`,
+        overflow: "hidden",
       }}>
-        ⚕️
+        <img src="/zax.png" alt="Zax Logo" style={{ width: "80%", height: "80%", objectFit: "contain" }} />
       </div>
 
       <div style={{
