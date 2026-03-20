@@ -1,5 +1,18 @@
 import { useState, useEffect, useRef } from "react";
 
+// ─── THEME ──────────────────────────────────────────────────────────────
+const THEME = {
+  primary: "#00a29a",
+  secondary: "#1089a9",
+  contrast1: "#ffffff",
+  contrast2: "#1d71b8",
+  background: {
+    start: "#01161d",
+    middle: "#02252e",
+    end: "#03343f"
+  }
+};
+
 // ─── DATA ───────────────────────────────────────────────────────────────
 
 const sections = [
@@ -8,7 +21,7 @@ const sections = [
     number: "01",
     title: "Bem-vindo à DM2",
     subtitle: "Propósito da Clínica",
-    color: "#006B6B",
+    color: THEME.primary,
     content: [
       {
         heading: "Nossa Missão",
@@ -29,7 +42,7 @@ const sections = [
     number: "02",
     title: "Entendendo a Doença",
     subtitle: "Diabetes Tipo 2",
-    color: "#1A6B3C",
+    color: THEME.secondary,
     content: [
       {
         heading: "O que é Diabetes Tipo 2",
@@ -50,7 +63,7 @@ const sections = [
     number: "03",
     title: "Papel da Clínica",
     subtitle: "Como Atuamos no Controle",
-    color: "#8B1A1A",
+    color: THEME.contrast2,
     content: [
       {
         heading: "Abordagem Integral e Metabólica",
@@ -79,7 +92,7 @@ const sections = [
     number: "04",
     title: "Nossa Equipe",
     subtitle: "Papel de Cada Profissional",
-    color: "#1A3A6B",
+    color: THEME.primary,
     professionals: [
       {
         role: "Biomédica",
@@ -118,7 +131,7 @@ const sections = [
     number: "05",
     title: "Fluxo de Atendimento",
     subtitle: "Jornada do Paciente",
-    color: "#5B2D8E",
+    color: THEME.secondary,
     steps: [
       { number: "1", label: "Primeiro Contato", desc: "Agendamento via site, telefone ou indicação", icon: "📞" },
       { number: "2", label: "Consulta Inicial", desc: "Anamnese completa e definição do plano de ação", icon: "📝" },
@@ -133,7 +146,7 @@ const sections = [
     number: "06",
     title: "Qualidade e Segurança",
     subtitle: "Nossos Padrões",
-    color: "#6B4A00",
+    color: THEME.contrast2,
     content: [
       {
         heading: "Protocolos Clínicos",
@@ -154,7 +167,7 @@ const sections = [
     number: "07",
     title: "Metas e Visão",
     subtitle: "Para Nossa Equipe",
-    color: "#006B6B",
+    color: THEME.primary,
     content: [
       {
         heading: "Nossa Visão de Futuro",
@@ -182,11 +195,11 @@ function ProgressBar({ current, total }) {
     }}>
       <div style={{
         height: "100%",
-        background: "linear-gradient(90deg, #00D4D4, #00FF9D)",
+        background: `linear-gradient(90deg, ${THEME.primary}, ${THEME.secondary})`,
         width: `${((current + 1) / total) * 100}%`,
         transition: "width 0.5s cubic-bezier(0.4,0,0.2,1)",
         borderRadius: "0 2px 2px 0",
-        boxShadow: "0 0 10px #00D4D4",
+        boxShadow: `0 0 10px ${THEME.primary}`,
       }} />
     </div>
   );
@@ -204,10 +217,10 @@ function NavDots({ current, total, onNavigate }) {
           width: i === current ? "8px" : "6px",
           height: i === current ? "24px" : "6px",
           borderRadius: "4px",
-          background: i === current ? "#00D4D4" : "rgba(255,255,255,0.25)",
+          background: i === current ? THEME.primary : "rgba(255,255,255,0.25)",
           border: "none", cursor: "pointer", padding: 0,
           transition: "all 0.3s ease",
-          boxShadow: i === current ? "0 0 8px #00D4D4" : "none",
+          boxShadow: i === current ? `0 0 8px ${THEME.primary}` : "none",
         }} aria-label={`Ir para seção ${i + 1}`} />
       ))}
     </div>
@@ -241,7 +254,7 @@ function SectionHeader({ section }) {
         </span>
       </div>
       <p style={{
-        fontSize: "11px", letterSpacing: "3px", color: "#00D4D4",
+        fontSize: "11px", letterSpacing: "3px", color: THEME.primary,
         textTransform: "uppercase", marginBottom: "8px",
         fontFamily: "'Courier New', monospace",
       }}>
@@ -271,7 +284,7 @@ function ContentSection({ section }) {
             borderLeft: `3px solid ${section.color}`,
           }}>
             <h3 style={{
-              fontSize: "13px", fontWeight: "700", color: "#00D4D4",
+              fontSize: "13px", fontWeight: "700", color: THEME.primary,
               marginBottom: "8px", letterSpacing: "0.5px",
               fontFamily: "'Courier New', monospace",
             }}>
@@ -307,8 +320,8 @@ function TeamSection({ section }) {
             transition: "all 0.2s ease", cursor: "default",
           }}
             onMouseEnter={e => {
-              e.currentTarget.style.background = "rgba(0,180,180,0.08)";
-              e.currentTarget.style.borderColor = "rgba(0,180,180,0.3)";
+              e.currentTarget.style.background = `${THEME.primary}15`;
+              e.currentTarget.style.borderColor = `${THEME.primary}40`;
             }}
             onMouseLeave={e => {
               e.currentTarget.style.background = "rgba(255,255,255,0.04)";
@@ -339,214 +352,256 @@ function TeamSection({ section }) {
 }
 
 function FlowSection({ section }) {
-  const [columns, setColumns] = useState(3);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const mq640 = window.matchMedia("(max-width: 640px)");
-    const mq1024 = window.matchMedia("(max-width: 1024px)");
-    const apply = () => {
-      if (mq640.matches) setColumns(1);
-      else if (mq1024.matches) setColumns(2);
-      else setColumns(3);
-    };
+    const mq = window.matchMedia("(max-width: 768px)");
+    const apply = () => setIsMobile(mq.matches);
     apply();
-    if (mq640.addEventListener) {
-      mq640.addEventListener("change", apply);
-      mq1024.addEventListener("change", apply);
+    if (mq.addEventListener) {
+      mq.addEventListener("change", apply);
     } else {
-      mq640.addListener(apply);
-      mq1024.addListener(apply);
+      mq.addListener(apply);
     }
     return () => {
-      if (mq640.removeEventListener) {
-        mq640.removeEventListener("change", apply);
-        mq1024.removeEventListener("change", apply);
+      if (mq.removeEventListener) {
+        mq.removeEventListener("change", apply);
       } else {
-        mq640.removeListener(apply);
-        mq1024.removeListener(apply);
+        mq.removeListener(apply);
       }
     };
   }, []);
 
   const steps = section.steps;
-  const gridItems = [];
-  const rowCount = Math.ceil(steps.length / columns);
-
-  for (let r = 0; r < rowCount; r++) {
-    const row = [];
-    for (let c = 0; c < columns; c++) {
-      const idx = r * columns + c;
-      if (idx < steps.length) {
-        row.push({ ...steps[idx], originalIdx: idx });
-      } else {
-        row.push(null);
-      }
-    }
-    // Serpentine logic: reverse every odd row so it goes 1-2-3, then 6-5-4
-    if (r % 2 !== 0 && columns > 1) {
-      row.reverse();
-    }
-    gridItems.push(...row);
-  }
+  const lineColor = section.color;
 
   return (
     <div style={{ paddingBottom: "40px" }}>
       <SectionHeader section={section} />
 
       <div style={{
-        display: "grid",
-        gridTemplateColumns: `repeat(${columns}, 1fr)`,
-        gap: "40px 24px",
         position: "relative",
-        maxWidth: "1000px",
+        maxWidth: "900px",
         margin: "0 auto",
+        padding: isMobile ? "0 0 0 20px" : "0 20px",
       }}>
-        {gridItems.map((item, visualIdx) => {
-          if (!item) return <div key={`empty-${visualIdx}`} />;
+        {/* Vertical Timeline Line */}
+        <div style={{
+          position: "absolute",
+          left: isMobile ? "20px" : "50%",
+          top: "0",
+          bottom: "0",
+          width: "2px",
+          background: `linear-gradient(180deg, ${lineColor}00 0%, ${lineColor}88 10%, ${lineColor}88 90%, ${lineColor}00 100%)`,
+          transform: isMobile ? "none" : "translateX(-50%)",
+          zIndex: 0,
+        }} />
 
-          const { originalIdx, label, desc, icon, number } = item;
-          const isLast = originalIdx === steps.length - 1;
-          const row = Math.floor(visualIdx / columns);
-          const col = visualIdx % columns;
-          const isEvenRow = row % 2 === 0;
+        {/* Timeline Steps */}
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: isMobile ? "32px" : "48px",
+          position: "relative",
+        }}>
+          {steps.map((step, idx) => {
+            const isLeft = !isMobile && idx % 2 === 0;
+            const isRight = !isMobile && idx % 2 !== 0;
+            const isLast = idx === steps.length - 1;
 
-          // Arrow placement logic
-          let arrowDir = null;
-          if (!isLast) {
-            // In even rows (0, 2...), it's last in row if col is columns-1
-            // In odd rows (1, 3...), it's last in row if col is 0
-            const isLastInVisualRow = isEvenRow ? (col === columns - 1) : (col === 0);
-
-            if (isLastInVisualRow) {
-              arrowDir = "down";
-            } else {
-              arrowDir = isEvenRow ? "right" : "left";
-            }
-          }
-
-          return (
-            <div key={originalIdx} style={{ position: "relative", zIndex: 1 }}>
+            return (
               <div
+                key={idx}
                 style={{
-                  height: "100%",
-                  padding: "24px",
-                  borderRadius: "20px",
-                  background: "rgba(255, 255, 255, 0.03)",
-                  backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  boxShadow: "0 10px 30px rgba(0, 0, 0, 0.2)",
-                  transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                   display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(0, 212, 212, 0.08)";
-                  e.currentTarget.style.borderColor = "rgba(0, 212, 212, 0.3)";
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(255, 255, 255, 0.03)";
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
-                  e.currentTarget.style.transform = "translateY(0)";
+                  flexDirection: isMobile ? "row" : "row",
+                  alignItems: isMobile ? "flex-start" : "center",
+                  justifyContent: isMobile ? "flex-start" : "center",
+                  position: "relative",
+                  gap: "0",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                {/* LEFT CARD (desktop even rows) */}
+                {!isMobile && (
                   <div style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "14px",
-                    background: `linear-gradient(135deg, ${section.color}, ${section.color}88)`,
+                    flex: "1",
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    paddingRight: "32px",
+                    visibility: isLeft ? "visible" : "hidden",
+                  }}>
+                    {isLeft && (
+                      <FlowCard
+                        step={step}
+                        section={section}
+                        align="right"
+                      />
+                    )}
+                  </div>
+                )}
+
+                {/* CENTER CIRCLE (on the timeline line) */}
+                <div style={{
+                  position: "relative",
+                  zIndex: 2,
+                  flexShrink: 0,
+                }}>
+                  <div style={{
+                    width: isMobile ? "36px" : "44px",
+                    height: isMobile ? "36px" : "44px",
+                    borderRadius: "50%",
+                    background: `linear-gradient(135deg, ${lineColor}, ${lineColor}CC)`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "24px",
-                    boxShadow: `0 8px 20px ${section.color}44`,
+                    border: `3px solid ${THEME.background.start}`,
+                    boxShadow: `0 0 20px ${lineColor}66, 0 0 40px ${lineColor}22`,
+                    transition: "all 0.3s ease",
                   }}>
-                    {icon}
+                    <span style={{
+                      fontSize: isMobile ? "14px" : "16px",
+                      fontWeight: "900",
+                      color: "#fff",
+                      fontFamily: "'Courier New', monospace",
+                      lineHeight: 1,
+                    }}>
+                      {step.number}
+                    </span>
                   </div>
-                  <span style={{
-                    fontSize: "12px",
-                    fontWeight: "900",
-                    color: "transparent",
-                    WebkitTextStroke: "1px rgba(255,255,255,0.2)",
-                    fontFamily: "'Courier New', monospace",
-                  }}>
-                    {number.padStart(2, '0')}
-                  </span>
+
+                  {/* Connector line to next step */}
+                  {!isLast && !isMobile && (
+                    <div style={{
+                      position: "absolute",
+                      left: "50%",
+                      top: "100%",
+                      transform: "translateX(-50%)",
+                      width: "2px",
+                      height: "48px",
+                      background: `linear-gradient(180deg, ${lineColor}66, ${lineColor}22)`,
+                      zIndex: -1,
+                    }} />
+                  )}
                 </div>
 
-                <div>
-                  <h3 style={{
-                    fontSize: "17px",
-                    fontWeight: "800",
-                    color: "#fff",
-                    marginBottom: "8px",
-                    fontFamily: "Georgia, serif",
-                  }}>
-                    {label}
-                  </h3>
-                  <p style={{
-                    fontSize: "14px",
-                    color: "rgba(255,255,255,0.5)",
-                    lineHeight: "1.6",
-                    fontFamily: "Georgia, serif",
-                    margin: 0,
-                  }}>
-                    {desc}
-                  </p>
-                </div>
-              </div>
-
-              {/* Enhanced Visual Connections */}
-              {arrowDir && (
-                <div style={{
-                  position: "absolute",
-                  zIndex: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  ...(arrowDir === "right" && {
-                    right: "-24px",
-                    top: "50%",
-                    transform: "translateX(50%) translateY(-50%)",
-                    width: "24px",
-                    height: "2px",
-                    background: `linear-gradient(90deg, ${section.color}88, rgba(255,255,255,0.1))`,
-                  }),
-                  ...(arrowDir === "left" && {
-                    left: "-24px",
-                    top: "50%",
-                    transform: "translateX(-50%) translateY(-50%)",
-                    width: "24px",
-                    height: "2px",
-                    background: `linear-gradient(-90deg, ${section.color}88, rgba(255,255,255,0.1))`,
-                  }),
-                  ...(arrowDir === "down" && {
-                    bottom: "-40px",
-                    left: "50%",
-                    transform: "translateY(50%) translateX(-50%)",
-                    width: "2px",
-                    height: "40px",
-                    background: `linear-gradient(180deg, ${section.color}88, rgba(255,255,255,0.1))`,
-                  }),
-                }}>
+                {/* RIGHT CARD (desktop odd rows / mobile all) */}
+                {!isMobile && (
                   <div style={{
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "50%",
-                    background: section.color,
-                    boxShadow: `0 0 10px ${section.color}`,
-                    ...(arrowDir === "right" && { marginLeft: "auto" }),
-                    ...(arrowDir === "left" && { marginRight: "auto" }),
-                    ...(arrowDir === "down" && { marginTop: "auto" }),
-                  }} />
-                </div>
-              )}
-            </div>
-          );
-        })}
+                    flex: "1",
+                    display: "flex",
+                    justifyContent: "flex-start",
+                    paddingLeft: "32px",
+                    visibility: isRight ? "visible" : "hidden",
+                  }}>
+                    {isRight && (
+                      <FlowCard
+                        step={step}
+                        section={section}
+                        align="left"
+                      />
+                    )}
+                  </div>
+                )}
+
+                {/* MOBILE CARD */}
+                {isMobile && (
+                  <div style={{ flex: 1, paddingLeft: "16px" }}>
+                    <FlowCard
+                      step={step}
+                      section={section}
+                      align="left"
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
+    </div>
+  );
+}
+
+function FlowCard({ step, section, align }) {
+  return (
+    <div
+      style={{
+        maxWidth: "380px",
+        width: "100%",
+        padding: "20px 24px",
+        borderRadius: "16px",
+        background: "rgba(255, 255, 255, 0.03)",
+        backdropFilter: "blur(12px)",
+        border: "1px solid rgba(255, 255, 255, 0.08)",
+        boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)",
+        transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+        position: "relative",
+        cursor: "default",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = `${section.color}18`;
+        e.currentTarget.style.borderColor = `${section.color}55`;
+        e.currentTarget.style.transform = "translateY(-3px) scale(1.02)";
+        e.currentTarget.style.boxShadow = `0 12px 32px rgba(0,0,0,0.3), 0 0 20px ${section.color}22`;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = "rgba(255, 255, 255, 0.03)";
+        e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
+        e.currentTarget.style.transform = "translateY(0) scale(1)";
+        e.currentTarget.style.boxShadow = "0 8px 24px rgba(0, 0, 0, 0.2)";
+      }}
+    >
+      {/* Horizontal connector line from card to circle */}
+      <div style={{
+        position: "absolute",
+        top: "50%",
+        [align === "right" ? "right" : "left"]: "-32px",
+        width: "32px",
+        height: "2px",
+        background: `linear-gradient(${align === "right" ? "90deg" : "270deg"}, ${section.color}55, ${section.color}00)`,
+        transform: "translateY(-50%)",
+      }} />
+
+      <div style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "14px",
+        marginBottom: "12px",
+      }}>
+        <div style={{
+          width: "44px",
+          height: "44px",
+          borderRadius: "12px",
+          background: `linear-gradient(135deg, ${section.color}, ${section.color}88)`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "22px",
+          boxShadow: `0 6px 16px ${section.color}44`,
+          flexShrink: 0,
+        }}>
+          {step.icon}
+        </div>
+        <h3 style={{
+          fontSize: "16px",
+          fontWeight: "800",
+          color: "#fff",
+          fontFamily: "Georgia, serif",
+          margin: 0,
+          lineHeight: 1.3,
+        }}>
+          {step.label}
+        </h3>
+      </div>
+      <p style={{
+        fontSize: "14px",
+        color: "rgba(255,255,255,0.5)",
+        lineHeight: "1.7",
+        fontFamily: "Georgia, serif",
+        margin: 0,
+      }}>
+        {step.desc}
+      </p>
     </div>
   );
 }
@@ -555,7 +610,7 @@ function WelcomeScreen({ onStart }) {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(135deg, #020D1A 0%, #041428 40%, #061830 100%)",
+      background: `linear-gradient(135deg, ${THEME.background.start} 0%, ${THEME.background.middle} 40%, ${THEME.background.end} 100%)`,
       display: "flex", flexDirection: "column", alignItems: "center",
       justifyContent: "center", padding: "32px 24px",
       textAlign: "center", position: "relative", overflow: "hidden",
@@ -563,22 +618,22 @@ function WelcomeScreen({ onStart }) {
       <div style={{
         position: "absolute", top: "20%", left: "50%", transform: "translateX(-50%)",
         width: "400px", height: "400px", borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(0,180,180,0.12) 0%, transparent 70%)",
+        background: `radial-gradient(circle, ${THEME.primary}20 0%, transparent 70%)`,
         pointerEvents: "none",
       }} />
 
       <div style={{
         width: "80px", height: "80px", borderRadius: "20px",
-        background: "linear-gradient(135deg, #006B6B, #00A8A8)",
+        background: `linear-gradient(135deg, ${THEME.primary}, ${THEME.secondary})`,
         display: "flex", alignItems: "center", justifyContent: "center",
         fontSize: "36px", marginBottom: "32px",
-        boxShadow: "0 0 40px rgba(0,180,180,0.4)",
+        boxShadow: `0 0 40px ${THEME.primary}60`,
       }}>
         ⚕️
       </div>
 
       <div style={{
-        fontSize: "11px", letterSpacing: "4px", color: "#00D4D4",
+        fontSize: "11px", letterSpacing: "4px", color: THEME.primary,
         textTransform: "uppercase", marginBottom: "16px",
         fontFamily: "'Courier New', monospace",
       }}>
@@ -591,7 +646,7 @@ function WelcomeScreen({ onStart }) {
         fontFamily: "Georgia, serif", letterSpacing: "-0.02em",
       }}>
         Bem-vindo à<br />
-        <span style={{ color: "#00D4D4" }}>nossa equipe</span>
+        <span style={{ color: THEME.primary }}>nossa equipe</span>
       </h1>
 
       <p style={{
@@ -628,7 +683,7 @@ function WelcomeScreen({ onStart }) {
               {s.emoji}
             </span>
             <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.5)", fontFamily: "Georgia, serif" }}>
-              <span style={{ color: "#00D4D4", fontFamily: "'Courier New', monospace", fontSize: "11px" }}>{s.number}</span>
+              <span style={{ color: THEME.primary, fontFamily: "'Courier New', monospace", fontSize: "11px" }}>{s.number}</span>
               {"  "}{s.subtitle}
             </span>
           </div>
@@ -637,15 +692,15 @@ function WelcomeScreen({ onStart }) {
 
       <button onClick={onStart} style={{
         padding: "16px 48px",
-        background: "linear-gradient(135deg, #006B6B, #00A8A8)",
+        background: `linear-gradient(135deg, ${THEME.primary}, ${THEME.secondary})`,
         color: "#fff", border: "none", borderRadius: "50px",
         fontSize: "16px", fontWeight: "700", cursor: "pointer",
         letterSpacing: "0.5px",
-        boxShadow: "0 8px 32px rgba(0,180,180,0.35)",
+        boxShadow: `0 8px 32px ${THEME.primary}50`,
         fontFamily: "Georgia, serif", transition: "all 0.2s ease",
       }}
-        onMouseEnter={e => { e.target.style.transform = "scale(1.04)"; e.target.style.boxShadow = "0 12px 40px rgba(0,180,180,0.5)"; }}
-        onMouseLeave={e => { e.target.style.transform = "scale(1)"; e.target.style.boxShadow = "0 8px 32px rgba(0,180,180,0.35)"; }}
+        onMouseEnter={e => { e.target.style.transform = "scale(1.04)"; e.target.style.boxShadow = `0 12px 40px ${THEME.primary}70`; }}
+        onMouseLeave={e => { e.target.style.transform = "scale(1)"; e.target.style.boxShadow = `0 8px 32px ${THEME.primary}50`; }}
       >
         Começar Onboarding →
       </button>
@@ -657,7 +712,7 @@ function CompletionScreen({ onRestart }) {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(135deg, #020D1A 0%, #041428 100%)",
+      background: `linear-gradient(135deg, ${THEME.background.start} 0%, ${THEME.background.end} 100%)`,
       display: "flex", flexDirection: "column", alignItems: "center",
       justifyContent: "center", padding: "32px 24px",
       textAlign: "center", position: "relative", overflow: "hidden",
@@ -666,16 +721,16 @@ function CompletionScreen({ onRestart }) {
         position: "absolute", top: "50%", left: "50%",
         transform: "translate(-50%, -50%)",
         width: "500px", height: "500px", borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(0,255,150,0.08) 0%, transparent 70%)",
+        background: `radial-gradient(circle, ${THEME.primary}15 0%, transparent 70%)`,
         pointerEvents: "none",
       }} />
 
-      <div style={{ fontSize: "72px", marginBottom: "24px", filter: "drop-shadow(0 0 20px rgba(0,255,150,0.5))" }}>
+      <div style={{ fontSize: "72px", marginBottom: "24px", filter: `drop-shadow(0 0 20px ${THEME.primary}80)` }}>
         🏆
       </div>
 
       <div style={{
-        fontSize: "11px", letterSpacing: "4px", color: "#00FF9D",
+        fontSize: "11px", letterSpacing: "4px", color: THEME.primary,
         textTransform: "uppercase", marginBottom: "16px",
         fontFamily: "'Courier New', monospace",
       }}>
@@ -688,7 +743,7 @@ function CompletionScreen({ onRestart }) {
         fontFamily: "Georgia, serif", letterSpacing: "-0.02em", lineHeight: 1.2,
       }}>
         Onboarding<br />
-        <span style={{ color: "#00FF9D" }}>Concluído</span>
+        <span style={{ color: THEME.primary }}>Concluído</span>
       </h2>
 
       <p style={{
@@ -724,11 +779,11 @@ function CompletionScreen({ onRestart }) {
 
       <button onClick={onRestart} style={{
         padding: "14px 36px", background: "transparent",
-        color: "#00D4D4", border: "1px solid rgba(0,212,212,0.4)",
+        color: THEME.primary, border: `1px solid ${THEME.primary}60`,
         borderRadius: "50px", fontSize: "14px", cursor: "pointer",
         fontFamily: "Georgia, serif", transition: "all 0.2s ease",
       }}
-        onMouseEnter={e => { e.target.style.background = "rgba(0,212,212,0.1)"; }}
+        onMouseEnter={e => { e.target.style.background = `${THEME.primary}20`; }}
         onMouseLeave={e => { e.target.style.background = "transparent"; }}
       >
         ↩ Rever o Onboarding
@@ -797,7 +852,7 @@ export default function App() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(160deg, #020D1A 0%, #041428 50%, #061830 100%)",
+      background: `linear-gradient(160deg, ${THEME.background.start} 0%, ${THEME.background.middle} 50%, ${THEME.background.end} 100%)`,
       fontFamily: "Georgia, serif", position: "relative",
     }}>
       <ProgressBar current={currentSection} total={sections.length} />
@@ -818,7 +873,7 @@ export default function App() {
         position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)",
         width: "100%", maxWidth: "720px",
         padding: "16px 24px",
-        background: "linear-gradient(180deg, transparent, rgba(2,13,26,0.97) 30%)",
+        background: `linear-gradient(180deg, transparent, ${THEME.background.start}F7 30%)`,
         backdropFilter: "blur(12px)",
         display: "flex", justifyContent: "space-between", alignItems: "center",
       }}>
@@ -856,11 +911,11 @@ export default function App() {
           onClick={() => goTo(currentSection + 1)}
           style={{
             padding: "12px 24px",
-            background: "linear-gradient(135deg, #006B6B, #00A8A8)",
+            background: `linear-gradient(135deg, ${THEME.primary}, ${THEME.secondary})`,
             color: "#fff", border: "none", borderRadius: "50px",
             fontSize: "14px", fontWeight: "700", cursor: "pointer",
             fontFamily: "Georgia, serif",
-            boxShadow: "0 4px 20px rgba(0,180,180,0.3)",
+            boxShadow: `0 4px 20px ${THEME.primary}50`,
             transition: "all 0.2s ease",
           }}
           onMouseEnter={e => { e.target.style.transform = "scale(1.04)"; }}
